@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Web Browser</title>
+<style>
+body {
+    background: #101827;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 80px 20px;
+}
+input {
+    padding: 15px;
+    width: 65%;
+    max-width: 500px;
+    border: none;
+    border-radius: 8px;
+}
+button {
+    padding: 15px 24px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+a {
+    color: #93c5fd;
+    margin: 15px;
+}
+</style>
+</head>
+<body>
+
+<h1>My Web Browser</h1>
+<p>Search or enter a website address</p>
+
+<form id="browser">
+<input id="address" placeholder="Search or enter URL" required>
+<button type="submit">Go</button>
+</form>
+
+<p>
+<a href="https://www.google.com">Google</a>
+<a href="https://poki.com">Poki</a>
+</p>
+
+<script>
+document.getElementById("browser").onsubmit = function(e) {
+    e.preventDefault();
+    const value = document.getElementById("address").value.trim();
+
+    if (/^https?:\/\//i.test(value)) {
+        window.location.href = value;
+    } else if (value.includes(".") && !value.includes(" ")) {
+        window.location.href = "https://" + value;
+    } else {
+        window.location.href =
+            "https://www.google.com/search?q=" +
+            encodeURIComponent(value);
+    }
+};
+</script>
+
+</body>
+</html>
